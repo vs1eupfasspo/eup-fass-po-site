@@ -1,0 +1,1027 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EUP FASS PO | Fonds d'Achat des Services de Santé de la Province Orientale</title>
+  <style>
+    :root {
+      --ink: #172432;
+      --muted: #5b6773;
+      --line: #d8e7f3;
+      --surface: #f6fbff;
+      --white: #ffffff;
+      --green: #4faee8;
+      --green-2: #247fbd;
+      --gold: #d59f2d;
+      --blue: #86c7f2;
+      --red: #b74b45;
+      --shadow: 0 18px 45px rgba(32, 73, 105, .12);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--surface);
+      letter-spacing: 0;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .topbar {
+      background: var(--green);
+      color: var(--white);
+      height: 40px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .ticker {
+      display: inline-flex;
+      gap: 42px;
+      min-width: 200%;
+      animation: ticker 28s linear infinite;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .ticker span { opacity: .95; }
+
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      max-width: 1180px;
+      margin: 0 auto;
+      min-height: 74px;
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 250px;
+    }
+
+    .mark {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      object-fit: contain;
+      background: #d7e6f8;
+      box-shadow: 0 8px 18px rgba(36, 83, 126, .14);
+      flex: 0 0 auto;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 5px;
+      max-width: 310px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: #263b36;
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 8px;
+      background: var(--green);
+      color: var(--white);
+      padding: 12px 16px;
+      font-weight: 750;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(79, 174, 232, .22);
+    }
+
+    .btn.secondary {
+      background: var(--white);
+      color: var(--green);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+
+    .hero {
+      min-height: calc(100vh - 114px);
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(90deg, rgba(18, 61, 94, .9), rgba(34, 119, 176, .55), rgba(134, 199, 242, .16)),
+        url("facade-eup-fass-po.jpeg");
+      background-size: cover;
+      background-position: center center;
+      color: var(--white);
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 68px 22px 46px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 8px;
+      background: rgba(255,255,255,.12);
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin: 22px 0 16px;
+      font-size: clamp(38px, 7vw, 72px);
+      line-height: .98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 700px;
+      font-size: clamp(17px, 2.4vw, 22px);
+      line-height: 1.55;
+      margin: 0 0 26px;
+      color: rgba(255,255,255,.92);
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero .btn.secondary {
+      background: rgba(255,255,255,.14);
+      color: var(--white);
+      border-color: rgba(255,255,255,.42);
+    }
+
+    .values {
+      max-width: 1180px;
+      margin: -34px auto 0;
+      padding: 0 22px;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .value-card,
+    .publication,
+    .contact-panel,
+    .chatbot {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .value-card {
+      padding: 22px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .value-card b {
+      color: var(--green);
+      font-size: 20px;
+    }
+
+    .value-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 76px 22px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+    }
+
+    .section-head p {
+      max-width: 510px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .mission {
+      padding: 30px;
+      background: var(--green);
+      color: var(--white);
+      border-radius: 8px;
+      display: grid;
+      align-content: center;
+      min-height: 310px;
+    }
+
+    .mission h3 {
+      font-size: 34px;
+      margin: 0 0 16px;
+      line-height: 1.05;
+    }
+
+    .mission p {
+      margin: 0;
+      color: rgba(255,255,255,.9);
+      line-height: 1.65;
+      font-size: 17px;
+    }
+
+    .sectors {
+      display: grid;
+      gap: 12px;
+    }
+
+    .sector {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 94px;
+    }
+
+    .sector b { color: var(--green); }
+    .sector p { margin: 7px 0 0; color: var(--muted); line-height: 1.45; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 10px 28px rgba(32, 73, 105, .08);
+    }
+
+    .stat-card strong {
+      display: block;
+      color: var(--green-2);
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-card span {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+    }
+
+    .finance-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(32, 73, 105, .08);
+    }
+
+    .finance-table th,
+    .finance-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .finance-table th {
+      background: #eaf6ff;
+      color: #17344f;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .finance-table tr:last-child td { border-bottom: 0; }
+
+    .partner-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .partner-list span {
+      border: 1px solid var(--line);
+      background: var(--white);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #27475f;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .info-grid,
+    .documents-grid,
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .info-card,
+    .document-card,
+    .gallery-item,
+    .notice {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: 0 10px 28px rgba(32, 73, 105, .08);
+    }
+
+    .info-card,
+    .document-card,
+    .notice {
+      padding: 20px;
+    }
+
+    .info-card h3,
+    .document-card h3,
+    .notice h3 {
+      margin: 0 0 10px;
+      font-size: 21px;
+      line-height: 1.18;
+    }
+
+    .info-card p,
+    .document-card p,
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .document-card a {
+      display: inline-flex;
+      margin-top: 14px;
+      color: var(--green-2);
+      font-weight: 800;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-item div {
+      padding: 14px 16px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .category {
+      background: #eaf6ff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .category b {
+      display: block;
+      color: #17344f;
+      margin-bottom: 6px;
+    }
+
+    .category span {
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: 14px;
+    }
+
+    .publication-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .publication {
+      overflow: hidden;
+      box-shadow: none;
+    }
+
+    .pub-visual {
+      height: 128px;
+      background:
+        linear-gradient(135deg, rgba(79,174,232,.9), rgba(36,127,189,.84)),
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,.5), transparent 28%);
+    }
+
+    .publication:nth-child(2) .pub-visual {
+      background: linear-gradient(135deg, rgba(213,159,45,.92), rgba(79,174,232,.82));
+    }
+
+    .publication:nth-child(3) .pub-visual {
+      background: linear-gradient(135deg, rgba(183,75,69,.88), rgba(40,122,157,.82));
+    }
+
+    .publication-content { padding: 18px; }
+    .tag { color: var(--green); font-size: 12px; font-weight: 800; text-transform: uppercase; }
+    .publication h3 { margin: 8px 0 8px; font-size: 21px; line-height: 1.18; }
+    .publication p { margin: 0; color: var(--muted); line-height: 1.5; }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .85fr 1.15fr;
+      gap: 18px;
+    }
+
+    .contact-panel {
+      padding: 26px;
+      box-shadow: none;
+    }
+
+    .contact-panel h3 { margin: 0 0 14px; font-size: 24px; }
+    .contact-list { display: grid; gap: 13px; color: var(--muted); line-height: 1.45; }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 13px 14px;
+      font: inherit;
+      color: var(--ink);
+      background: var(--white);
+    }
+
+    textarea { min-height: 128px; resize: vertical; }
+
+    .chatbot {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 30;
+      width: min(360px, calc(100vw - 44px));
+      overflow: hidden;
+      transform: translateY(calc(100% - 58px));
+      transition: transform .25s ease;
+    }
+
+    .chatbot.open { transform: translateY(0); }
+
+    .chat-head {
+      height: 58px;
+      border: 0;
+      width: 100%;
+      background: var(--green);
+      color: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 16px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .chat-body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      background: var(--white);
+    }
+
+    .messages {
+      display: grid;
+      gap: 8px;
+      max-height: 230px;
+      overflow: auto;
+      padding-right: 4px;
+    }
+
+    .bubble {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #edf8ff;
+      color: #17344f;
+      line-height: 1.4;
+      font-size: 14px;
+    }
+
+    .bubble.user {
+      margin-left: 34px;
+      background: var(--green);
+      color: var(--white);
+    }
+
+    .chat-input {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+    }
+
+    footer {
+      margin-top: 80px;
+      background: #14324a;
+      color: rgba(255,255,255,.86);
+      padding: 34px 22px;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .values, .publication-grid, .focus-grid, .contact-grid, .stats-grid, .info-grid, .documents-grid, .gallery-grid, .category-grid { grid-template-columns: 1fr; }
+      .section-head { display: grid; align-items: start; }
+      .hero { min-height: 680px; }
+      .values { margin-top: 18px; }
+      .brand small { max-width: 230px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" aria-label="Bande annonce">
+    <div class="ticker">
+      <span>Fonds d'Achat des Services de Santé de la Province Orientale</span>
+      <span>Gestion fiduciaire des financements de santé</span>
+      <span>Appui à la qualité et à l'accessibilité des soins</span>
+      <span>Créé en 2008 au service du système national de santé</span>
+      <span>Fonds d'Achat des Services de Santé de la Province Orientale</span>
+      <span>Gestion fiduciaire des financements de santé</span>
+      <span>Appui à la qualité et à l'accessibilité des soins</span>
+      <span>Créé en 2008 au service du système national de santé</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav">
+      <a class="brand" href="#accueil">
+        <img class="mark" src="logo-eup-fass-po.png" alt="Logo EUP FASS PO">
+        <span>
+          <strong>EUP FASS PO</strong>
+          <small>Fonds d'Achat des Services de Santé de la Province Orientale</small>
+        </span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#apropos">À propos</a>
+        <a href="#mission">Mission</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#financements">Financements</a>
+        <a href="#publications">Publications</a>
+        <a href="#documents">Documents</a>
+        <a href="#contact">Contact</a>
+        <button class="btn" type="button" onclick="toggleChat(true)">Chat bot</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="accueil">
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="eyebrow">Établissement d'Utilité Publique</span>
+        <h1>EUP FASS PO</h1>
+        <p>Structure créée en 2008 pour gérer les financements destinés à alléger le coût des soins, améliorer la qualité de l'offre des services et soutenir la prise en charge des personnes vulnérables.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#financements">Voir les financements</a>
+          <a class="btn secondary" href="#contact">Nous contacter</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="values" aria-label="Valeurs institutionnelles">
+      <article class="value-card">
+        <b>Intégrité</b>
+        <p>Une gestion responsable des ressources confiées par les partenaires et bailleurs de fonds.</p>
+      </article>
+      <article class="value-card">
+        <b>Travail</b>
+        <p>Une action continue auprès des formations sanitaires, zones de santé et structures partenaires.</p>
+      </article>
+      <article class="value-card">
+        <b>Efficacité</b>
+        <p>Des procédures, contrats et outils de gestion orientés vers les résultats du système de santé.</p>
+      </article>
+    </div>
+
+    <section id="apropos">
+      <div class="section-head">
+        <h2>À propos de l'EUP FASS PO</h2>
+        <p>L'organisation est un Établissement d'Utilité Publique au service du financement de la santé et de la contractualisation avec les prestataires de soins.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Création et statut</h3>
+          <p>L'EUP FASS PO est une structure créée en 2008. Elle dispose d'un statut d'Établissement d'Utilité Publique et intervient dans la Province Orientale.</p>
+        </article>
+        <article class="info-card">
+          <h3>Conventions institutionnelles</h3>
+          <p>Le FASS PO a signé une convention de délégation de pouvoir avec le Ministère des Finances et une convention de dévolution avec le Ministère de la Santé.</p>
+        </article>
+        <article class="info-card">
+          <h3>Gouvernance</h3>
+          <p>Son Conseil d'Administration comprend notamment des représentants des bailleurs, du secteur santé, du Ministère des Finances et des ONG du secteur santé.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mission">
+      <div class="section-head">
+        <h2>Mission et objet social</h2>
+        <p>L'EUP FASS PO intervient à l'intersection de la santé publique, du financement de la santé et de l'achat stratégique des performances.</p>
+      </div>
+      <div class="focus-grid">
+        <article class="mission">
+          <h3>Gestion fiduciaire des fonds de santé</h3>
+          <p>L'EUP FASS PO assure, à l'intérieur de la fonction financement du système national de santé, l'affectation directe aux prestataires de soins des financements, dons et subventions.</p>
+        </article>
+        <div class="sectors">
+          <article class="sector">
+            <b>Accès aux soins</b>
+            <p>Gestion des financements destinés à alléger le coût des soins facturés aux malades par les formations sanitaires.</p>
+          </article>
+          <article class="sector">
+            <b>Qualité de l'offre</b>
+            <p>Négociation de contrats avec les établissements de soins pour garantir la qualité et l'accessibilité des services financés.</p>
+          </article>
+          <article class="sector">
+            <b>Protection des vulnérables</b>
+            <p>Contribution à la prise en charge des soins dispensés aux personnes vulnérables et aux indigents.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="programmes">
+      <div class="section-head">
+        <h2>Programmes et partenaires</h2>
+        <p>Les documents institutionnels citent plusieurs programmes et partenaires techniques ou financiers mobilisés autour du financement, de la qualité des soins et de la résilience sanitaire.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Union Européenne</h3>
+          <p>Financements PS9FED, PA PNDS, PAP OMD 4&5, FED11/PRODS et NDICI, notamment autour du renforcement de l'offre et de l'accès aux soins.</p>
+        </article>
+        <article class="info-card">
+          <h3>UNICEF et Malteser International</h3>
+          <p>Appuis liés au Programme National École et Village Assainis, au STAREC, à la prise en charge médicale et à des interventions de santé publique.</p>
+        </article>
+        <article class="info-card">
+          <h3>Cordaid, PDSS et autres partenaires</h3>
+          <p>Programmes CISPE, ESPAD, ESPER, Banque Mondiale/PDSS, MEMISA Belgique, GAVI et Fonds Mondial dans plusieurs zones de santé.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="financements">
+      <div class="section-head">
+        <h2>Financements canalisés</h2>
+        <p>Voici quelques financements gérés par l'EUP FASS PO pour plusieurs programmes et partenaires, avec des taux de réalisation élevés.</p>
+      </div>
+      <div class="stats-grid" aria-label="Chiffres clés des financements">
+        <article class="stat-card">
+          <strong>38,3 M€</strong>
+          <span>Budget total canalisé en euros pour PS9FED, FED10, FED11/PRODS et NDICI.</span>
+        </article>
+        <article class="stat-card">
+          <strong>36,1 M€</strong>
+          <span>Réalisations correspondantes, soit environ 94,2% du budget en euros.</span>
+        </article>
+        <article class="stat-card">
+          <strong>11,9 M$</strong>
+          <span>Budget total canalisé en dollars pour UNICEF, Malteser International, Cordaid et PDSS.</span>
+        </article>
+        <article class="stat-card">
+          <strong>11,4 M$</strong>
+          <span>Réalisations correspondantes, soit environ 95,9% du budget en dollars.</span>
+        </article>
+      </div>
+      <div style="overflow-x:auto; margin-top:18px;">
+        <table class="finance-table">
+          <thead>
+            <tr>
+              <th>Programme / partenaire</th>
+              <th>Budget</th>
+              <th>Réalisations</th>
+              <th>Taux</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PS9FED, PA PNDS/PAP OMD, PRODS et NDICI</td>
+              <td>38 338 544 €</td>
+              <td>36 099 077 €</td>
+              <td>94,2%</td>
+            </tr>
+            <tr>
+              <td>UNICEF, Malteser International, Cordaid et PDSS</td>
+              <td>11 877 201 USD</td>
+              <td>11 392 014 USD</td>
+              <td>95,9%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="section-head">
+        <h2>Activités, contrats et partenaires</h2>
+        <p>Ici nous publions les actualités, communiqués, appels d'offres, recrutements, rapports et informations liées aux contrats.</p>
+      </div>
+      <div class="publication-grid" id="dynamicPublications" aria-live="polite"></div>
+      <div class="partner-list" aria-label="Partenaires et sources de financement">
+        <span>Union Européenne</span>
+        <span>UNICEF</span>
+        <span>Malteser International</span>
+        <span>Cordaid</span>
+        <span>Banque Mondiale / PDSS</span>
+        <span>MEMISA Belgique</span>
+        <span>GAVI</span>
+        <span>Fonds Mondial</span>
+      </div>
+      <div class="category-grid" aria-label="Catégories de publications">
+        <div class="category">
+          <b>Actualités</b>
+          <span>Missions, ateliers, formations, supervisions et événements institutionnels.</span>
+        </div>
+        <div class="category">
+          <b>Appels d'offres</b>
+          <span>Dossiers, critères, dates limites, avis d'attribution et opportunités de marché.</span>
+        </div>
+        <div class="category">
+          <b>Offres d'emploi</b>
+          <span>Recrutements, termes de référence, profils recherchés et résultats de sélection.</span>
+        </div>
+        <div class="category">
+          <b>Rapports</b>
+          <span>Rapports d'activités, données financières, indicateurs et documents de redevabilité.</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="documents">
+      <div class="section-head">
+        <h2>Documents utiles</h2>
+        <p>Les documents téléchargeables permettent aux visiteurs, partenaires et prestataires d'accéder rapidement aux informations institutionnelles.</p>
+      </div>
+      <div class="documents-grid" id="dynamicDocuments" aria-live="polite"></div>
+    </section>
+
+    <section id="galerie">
+      <div class="section-head">
+        <h2>Galerie photo</h2>
+        <p>Un espace prévu pour valoriser la façade, les activités, les ateliers, les missions terrain et les formations sanitaires partenaires.</p>
+      </div>
+      <div class="gallery-grid" id="dynamicGallery" aria-live="polite"></div>
+    </section>
+
+    <section id="administration">
+      <div class="section-head">
+        <h2>Préparation de l'espace administrable</h2>
+        <p>Cette première version reste statique, mais sa structure prépare une gestion éditoriale plus simple des contenus.</p>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <h3>Contenus à publier</h3>
+          <p>Actualités, appels d'offres, offres d'emploi, communiqués, rapports et documents peuvent être ajoutés dans les sections prévues.</p>
+        </article>
+        <article class="info-card">
+          <h3>Évolution recommandée</h3>
+          <p>Après publication sur Netlify, activez Identity et Git Gateway pour modifier les contenus depuis l'espace <a href="admin/" style="color: var(--green-2); font-weight: 800;">Administration</a>.</p>
+        </article>
+        <article class="info-card">
+          <h3>Organisation des fichiers</h3>
+          <p>Les documents publics sont centralisés dans le même dossier que le site afin de faciliter le déploiement sur Netlify.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Un canal direct pour les demandes institutionnelles, partenariats, offres et informations publiques.</p>
+      </div>
+      <div class="contact-grid">
+        <aside class="contact-panel">
+          <h3>EUP FASS PO</h3>
+          <div class="contact-list">
+            <span>07, Avenue RTK</span>
+            <span>Quartier Lumumba, Commune Mbunya, Ville de Bunia/RDC</span>
+            <span>Email : eupfassposec@gmail.com</span>
+            <span>Téléphone : (+243) 998 492 936 / (+243) 812 825 399</span>
+            <span>Province Orientale, République Démocratique du Congo</span>
+          </div>
+        </aside>
+        <div class="contact-panel">
+          <form action="https://formsubmit.co/eupfassposec@gmail.com" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="_subject" value="Nouveau message depuis le site EUP FASS PO">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" style="display:none">
+            <input aria-label="Nom complet" name="Nom complet" placeholder="Nom complet" required>
+            <input aria-label="Organisation" name="Organisation" placeholder="Organisation">
+            <input aria-label="Adresse email" name="Adresse email" type="email" placeholder="Adresse email" required>
+            <input aria-label="Téléphone" name="Téléphone" type="tel" placeholder="Téléphone">
+            <select aria-label="Sujet" name="Sujet">
+              <option>Demande d'information</option>
+              <option>Publication ou offre</option>
+              <option>Partenariat</option>
+              <option>Appel d'offres</option>
+              <option>Offre d'emploi</option>
+              <option>Document ou rapport</option>
+              <option>Autre demande</option>
+            </select>
+            <input aria-label="Pièce jointe" name="Pièce jointe" type="file">
+            <textarea aria-label="Message" name="Message" placeholder="Votre message" required></textarea>
+            <button class="btn" type="submit">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="chatbot" id="chatbot" aria-label="Chat bot EUP FASS PO">
+    <button class="chat-head" type="button" onclick="toggleChat()">
+      <span>Assistant EUP FASS PO</span>
+      <span id="chatIcon">Ouvrir</span>
+    </button>
+    <div class="chat-body">
+      <div class="messages" id="messages">
+        <div class="bubble">Bonjour. Je peux vous orienter vers la mission, les financements, les partenaires, les publications, les documents, la galerie ou le contact de l'EUP FASS PO.</div>
+      </div>
+      <div class="chat-input">
+        <input id="chatText" aria-label="Question au chat bot" placeholder="Votre question">
+        <button class="btn" type="button" onclick="sendChat()">Envoyer</button>
+      </div>
+    </div>
+  </aside>
+
+  <footer>
+    <div class="footer-inner">
+      <strong>EUP FASS PO</strong>
+      <span>Intégrité. Travail. Efficacité.</span>
+    </div>
+  </footer>
+
+  <script>
+    const chatbot = document.getElementById("chatbot");
+    const chatIcon = document.getElementById("chatIcon");
+    const messages = document.getElementById("messages");
+    const chatText = document.getElementById("chatText");
+
+    function toggleChat(forceOpen) {
+      const open = forceOpen === true ? true : !chatbot.classList.contains("open");
+      chatbot.classList.toggle("open", open);
+      chatIcon.textContent = open ? "Fermer" : "Ouvrir";
+      if (open) chatText.focus();
+    }
+
+    function addBubble(text, isUser) {
+      const bubble = document.createElement("div");
+      bubble.className = "bubble" + (isUser ? " user" : "");
+      bubble.textContent = text;
+      messages.appendChild(bubble);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function botReply(text) {
+      const query = text.toLowerCase();
+      if (query.includes("offre") || query.includes("appel")) {
+        return "Les offres, appels, communiqués et rapports peuvent être publiés dans l'espace Activités, contrats et partenaires.";
+      }
+      if (query.includes("document") || query.includes("dépliant") || query.includes("depliant") || query.includes("tableur")) {
+        return "La section Documents utiles permet de télécharger le dépliant institutionnel et le tableur des financements.";
+      }
+      if (query.includes("photo") || query.includes("galerie") || query.includes("façade") || query.includes("facade")) {
+        return "La section Galerie photo présente la façade principale et pourra accueillir les photos des activités, ateliers et missions terrain.";
+      }
+      if (query.includes("administr") || query.includes("cms") || query.includes("publier")) {
+        return "La version actuelle prépare les rubriques éditoriales. Un tableau de bord ou CMS pourra être ajouté plus tard pour publier sans modifier le code.";
+      }
+      if (query.includes("propos") || query.includes("création") || query.includes("creation") || query.includes("statut")) {
+        return "La section À propos présente la création en 2008, le statut d'Établissement d'Utilité Publique, les conventions et la gouvernance.";
+      }
+      if (query.includes("contact") || query.includes("email") || query.includes("telephone")) {
+        return "Vous pouvez écrire à eupfassposec@gmail.com ou appeler le (+243) 998 492 936 / (+243) 812 825 399.";
+      }
+      if (query.includes("financement") || query.includes("budget") || query.includes("euro") || query.includes("dollar")) {
+        return "Le tableur indique environ 38,3 M€ de budgets canalisés avec 36,1 M€ réalisés, et 11,9 M$ de budgets avec 11,4 M$ réalisés.";
+      }
+      if (query.includes("partenaire") || query.includes("bailleur") || query.includes("unicef") || query.includes("union")) {
+        return "Les documents citent notamment l'Union Européenne, l'UNICEF, Malteser International, Cordaid, la Banque Mondiale/PDSS, MEMISA Belgique, GAVI et le Fonds Mondial.";
+      }
+      if (query.includes("sante") || query.includes("assurance") || query.includes("performance")) {
+        return "L'EUP FASS PO intervient dans la gestion fiduciaire des financements de santé, l'accès aux soins, la qualité de l'offre et l'achat stratégique des performances.";
+      }
+      if (query.includes("valeur") || query.includes("integrite") || query.includes("transparence")) {
+        return "Les valeurs reprises du dépliant sont l'intégrité, le travail et l'efficacité.";
+      }
+      return "Merci pour votre question. Pour une reponse detaillee, utilisez le formulaire de contact ou consultez les publications de l'organisation.";
+    }
+
+    function sendChat() {
+      const text = chatText.value.trim();
+      if (!text) return;
+      addBubble(text, true);
+      chatText.value = "";
+      setTimeout(() => addBubble(botReply(text), false), 220);
+    }
+
+    chatText.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") sendChat();
+    });
+  </script>
+  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", function(user) {
+        if (!user && window.location.hash.includes("invite_token")) {
+          window.netlifyIdentity.open("signup");
+        }
+      });
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

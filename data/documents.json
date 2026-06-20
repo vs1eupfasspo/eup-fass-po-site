@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "titre": "Dépliant institutionnel",
+      "description": "Présentation de l'EUP FASS PO, mission, objectifs, sources de financement, contractualisation et coordonnées.",
+      "fichier": "depliant-eup-fass-po.docx",
+      "bouton": "Télécharger le dépliant"
+    },
+    {
+      "titre": "Volume des financements",
+      "description": "Tableau des budgets, réalisations et taux de réalisation des financements canalisés par l'EUP FASS PO.",
+      "fichier": "financements-eup-fass-po.xlsx",
+      "bouton": "Télécharger le tableur"
+    },
+    {
+      "titre": "Publications à venir",
+      "description": "Cette zone pourra accueillir les rapports, communiqués, appels d'offres, offres d'emploi et documents officiels.",
+      "fichier": "#contact",
+      "bouton": "Proposer un document"
+    }
+  ]
+}

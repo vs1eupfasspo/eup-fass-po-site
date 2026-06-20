@@ -1,0 +1,19 @@
+{
+  "items": [
+    {
+      "categorie": "Contractualisation",
+      "titre": "Formations sanitaires",
+      "description": "Contrats PMA et PCA avec des centres de santé, HGR, zones de santé, DPS Ituri et centrales de distribution de médicaments."
+    },
+    {
+      "categorie": "Programmes",
+      "titre": "PRODS, NDICI et USE",
+      "description": "Appui aux programmes de renforcement de l'offre, d'accès aux soins et aux projets Unis pour la Santé et l'Éducation."
+    },
+    {
+      "categorie": "Sécurité des fonds",
+      "titre": "Procédures et audits",
+      "description": "Utilisation d'outils de gestion reconnus, procédures FED et audits certifiés dans le cadre de plusieurs programmes."
+    }
+  ]
+}

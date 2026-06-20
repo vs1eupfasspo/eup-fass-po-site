@@ -1,0 +1,50 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "uploads"
+public_folder: "/uploads"
+
+locale: "fr"
+
+collections:
+  - name: "donnees"
+    label: "Données du site"
+    files:
+      - name: "publications"
+        label: "Publications"
+        file: "data/publications.json"
+        format: "json"
+        fields:
+          - label: "Publications"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Catégorie", name: "categorie", widget: "string" }
+              - { label: "Titre", name: "titre", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+      - name: "documents"
+        label: "Documents"
+        file: "data/documents.json"
+        format: "json"
+        fields:
+          - label: "Documents"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Titre", name: "titre", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Fichier ou lien", name: "fichier", widget: "string" }
+              - { label: "Texte du bouton", name: "bouton", widget: "string" }
+      - name: "galerie"
+        label: "Galerie"
+        file: "data/gallery.json"
+        format: "json"
+        fields:
+          - label: "Photos"
+            name: "items"
+            widget: "list"
+            fields:
+              - { label: "Image", name: "image", widget: "image" }
+              - { label: "Texte alternatif", name: "alt", widget: "string" }
+              - { label: "Légende", name: "legende", widget: "string" }
